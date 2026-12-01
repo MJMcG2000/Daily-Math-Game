@@ -2,7 +2,8 @@
  * TESTING ONLY. Remove before launch: delete this file and the two lines that mention
  * TestTools in src/App.tsx.
  *
- * Shown only when the page URL contains ?test (e.g. https://…/Daily-Math-Game/?test).
+ * Currently shown to everyone (the owner is testing). To hide it again behind ?test, make
+ * testToolsEnabled() return the URL check below instead of true.
  */
 const KEYS = {
   today: ['mathdle:state:v1'],
@@ -10,11 +11,8 @@ const KEYS = {
 };
 
 export function testToolsEnabled(): boolean {
-  try {
-    return new URLSearchParams(location.search).has('test');
-  } catch {
-    return false;
-  }
+  return true;
+  // Hidden mode: return new URLSearchParams(location.search).has('test');
 }
 
 function removeTodayFromHistory(day: number) {
@@ -43,7 +41,7 @@ export function TestTools({ day }: { day: number }) {
   }
   return (
     <section className="test-tools" aria-label="Testing tools">
-      <p className="small"><strong>Testing tools</strong> (only visible with ?test in the address)</p>
+      <p className="small"><strong>Testing tools</strong> (temporary, removed before launch)</p>
       <div className="row center">
         <button className="btn" onClick={resetToday}>Reset today&apos;s puzzle</button>
         <button className="btn ghost" onClick={resetAll}>Reset all saved data</button>

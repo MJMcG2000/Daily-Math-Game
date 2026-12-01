@@ -1,4 +1,5 @@
 from .common import *  # noqa: F401,F403
+from .plot import Plot
 
 import sympy as sp
 from sympy import Matrix, acot, asec  # noqa: F401
@@ -9,6 +10,32 @@ S2, S3 = sqrt(2), sqrt(3)
 def vec(*c):
     return Matrix(c)
 
+
+
+def _m087_diagram():
+    # Drawn to scale: 450 north, 50 east.
+    p = Plot(-1.5, 3.5, -0.6, 9.8, width=170)
+    head = '<defs><marker id="ah87" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" stroke="none"/></marker></defs>'
+    arrow = lambda x1, y1, x2, y2, dash=False: p.line(x1, y1, x2, y2, dash=dash).replace('/>', ' marker-end="url(#ah87)"/>')  # noqa: E731
+    return p.svg(
+        head, arrow(0, 0, 0, 9), arrow(0, 9, 1, 9), arrow(0, 0, 1, 9, dash=True),
+        p.label(0, 4.5, '450', dx=-8, anchor='end'), p.label(0.5, 9, '50', dy=-8),
+        p.label(0.6, 4.5, 'ground', dx=6, anchor='start', size=12),
+    )
+
+
+def _m096_diagram():
+    # Cross-section drawn to scale: rim 3 m across, 0.5 m deep, focus 9/8 m above the vertex.
+    p = Plot(-2.1, 2.1, -0.25, 1.45, width=250)
+    return p.svg(
+        p.curve(lambda x: x * x / 4.5, -1.5, 1.5), p.line(-1.5, 0.5, 1.5, 0.5, dash=True),
+        p.line(0, 0, 0, 1.3, dash=True), p.dot(0, 9 / 8), p.label(0, 9 / 8, 'F', dx=8, dy=5, anchor='start'),
+        p.label(0, 0.5, '3 m', dy=16),
+        p.line(1.5, 0, 1.9, 0, width=1), p.line(1.5, 0.5, 1.9, 0.5, width=1), p.dim_v(1.9, 0, 0.5, '0.5 m', tick=0.06),
+    )
+
+
+M087_DIAGRAM, M096_DIAGRAM = _m087_diagram(), _m096_diagram()
 
 PROBLEMS = [
     # ---------------------------------------------------------------- unit circle (cont.)
@@ -330,12 +357,8 @@ PROBLEMS = [
       [r'Ground velocity: $\langle 50, 450\rangle$.',
        r'$|\mathbf v| = \sqrt{50^2 + 450^2} = 50\sqrt{1 + 81}$.',
        r'$= 50\sqrt{82} \approx 452.8$ km/h.'],
-      diagram=svg(200, 190, '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" stroke="none"/></marker></defs>'
-                  + '<line x1="60" y1="175" x2="60" y2="20" marker-end="url(#ah)"/>'
-                  + '<line x1="60" y1="20" x2="100" y2="20" marker-end="url(#ah)"/>'
-                  + '<line x1="60" y1="175" x2="100" y2="20" stroke-dasharray="5 4" marker-end="url(#ah)"/>'
-                  + label(48, 100, '450', anchor='end') + label(80, 14, '50') + label(90, 110, 'ground', anchor='start')),
-      alt='Vector diagram: a 450 km/h northward airspeed vector, a 50 km/h eastward wind vector placed at its tip, and a dashed resultant ground-velocity vector.'),
+      diagram=M087_DIAGRAM,
+      alt='Vector diagram drawn to scale: a 450 km/h northward airspeed arrow, a 50 km/h eastward wind arrow placed at its tip, and a dashed ground-velocity arrow from the start to the end.'),
     P('m088', 'Vectors',
       r'Vectors $\mathbf u$ and $\mathbf v$ have $|\mathbf u| = 3$, $|\mathbf v| = 5$ and $|\mathbf u + \mathbf v| = 7$. Find $|\mathbf u - \mathbf v|$.',
       'sqrt(19)', lambda: (lambda d: sqrt(9 + 25 - 2 * d))(solve1(Eq(9 + 25 + 2 * x, 49))),
@@ -410,10 +433,8 @@ PROBLEMS = [
       [r'Model the cross-section as $x^2 = 4py$.',
        r'$2.25 = 2p$.',
        r'$p = \tfrac98 = 1.125$ m.'],
-      diagram=svg(220, 140, path('M 20 20 Q 110 220 200 20') + line(20, 20, 200, 20, dash=True)
-                  + line(110, 120, 110, 20, dash=True) + circle(110, 52, 3.5, fill=True)
-                  + label(110, 14, '3 m') + label(118, 86, '0.5 m', anchor='start') + label(118, 56, 'F', anchor='start')),
-      alt='Cross-section of a parabolic dish 3 m across the rim and 0.5 m deep, with the focus F marked on the axis above the vertex.'),
+      diagram=M096_DIAGRAM,
+      alt='Cross-section of the parabolic dish drawn to scale: 3 m across the rim and 0.5 m deep. The focus F is on the axis above the rim.'),
     P('m097', 'Conic sections',
       r'An ellipse has foci $(\pm3, 0)$ and passes through $(0, 4)$. Find the area it encloses.',
       '20pi', lambda: (lambda aa: pi * aa * 4)(dist((0, 4), (3, 0))),
