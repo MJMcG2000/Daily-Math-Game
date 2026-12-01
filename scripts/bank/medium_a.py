@@ -1,4 +1,31 @@
 from .common import *  # noqa: F401,F403
+from .plot import Plot
+
+import math as _m
+
+
+def _m001_diagram():
+    """Orthographic view from slightly above: a point (x, y, z) with y up and z toward the viewer
+    maps to (x, y·cos φ + z·sin φ). The rims lie on the sphere, so they stay inside its outline."""
+    phi = 0.28
+    cphi, sphi = _m.cos(phi), _m.sin(phi)
+    p = Plot(-6, 8, -6, 6, width=250)
+    back, front = (0, _m.pi), (_m.pi, 2 * _m.pi)
+    top, bot = 4 * cphi, -4 * cphi
+    return p.svg(
+        p.circle(0, 0, 5),
+        p.ellipse(0, 0, 5, 5 * sphi, *back, dash=True), p.ellipse(0, 0, 5, 5 * sphi, *front, dash=True),  # equator
+        p.ellipse(0, top, 3, 3 * sphi),                                                                  # top rim
+        p.ellipse(0, bot, 3, 3 * sphi, *back, dash=True), p.ellipse(0, bot, 3, 3 * sphi, *front),         # bottom rim
+        p.line(-3, bot, -3, top), p.line(3, bot, 3, top),                                                # sides
+        p.dot(0, 0), p.line(0, 0, 3, top, dash=True), p.label(0.7, 1.0, '5', dx=-10),
+        p.line(0, top, 3, top, dash=True), p.label(1.5, top, 'r', dy=16, italic=True),
+        p.line(3, top, 6.4, top, width=1), p.line(3, bot, 6.4, bot, width=1),
+        p.dim_v(6.4, bot, top, '8'),
+    )
+
+
+M001_DIAGRAM = _m001_diagram()
 
 S3 = sqrt(3)
 
@@ -12,10 +39,8 @@ PROBLEMS = [
       [r'In the cross-section, a corner of the rectangle lies on the circle, $4$ above the center.',
        r'$r^2 + 4^2 = 25 \Rightarrow r = 3$.',
        r'$V = \pi r^2 h = \pi\cdot9\cdot8 = 72\pi$.'],
-      diagram=svg(200, 200, circle(100, 100, 80) + poly([(52, 36), (148, 36), (148, 164), (52, 164)])
-                  + line(100, 100, 148, 36, dash=True) + line(100, 100, 148, 100, dash=True) + circle(100, 100, 2.5, fill=True)
-                  + label(116, 62, '5') + label(124, 116, 'r', italic=True) + label(162, 104, '8')),
-      alt='Cross-section: a circle of radius 5 with an inscribed rectangle of height 8. A dashed radius goes from the center to a corner of the rectangle.'),
+      diagram=M001_DIAGRAM,
+      alt='A sphere of radius 5 with a cylinder inside it. The cylinder is 8 tall, and its top and bottom rims touch the sphere. A dashed radius of 5 runs from the center of the sphere to a point on the top rim, and the cylinder radius r is marked across the top.'),
     P('m002', 'Area and volume',
       r'A solid cone has base radius $6$ and height $8$. Find its total surface area, including the base.',
       '96pi', lambda: pi * 6**2 + pi * 6 * sqrt(6**2 + 8**2),

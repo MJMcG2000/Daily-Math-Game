@@ -78,12 +78,24 @@ class Plot:
         """Small arc marking the angle from direction a0 to a1 (radians) at (cx, cy); r in math units."""
         return self.param(lambda t: cx + r * math.cos(t), lambda t: cy + r * math.sin(t), a0, a1, n=24)
 
-    def right_angle(self, x, y, ux, uy, size=0.35):
-        """Right-angle box at (x, y) between unit directions u and its +90° rotation."""
-        vx, vy = -uy, ux
+    def right_angle(self, x, y, p1, p2, size=0.35):
+        """Right-angle box at the vertex (x, y), drawn inside the corner whose legs run toward
+        the points p1 and p2. Naming the two legs means the box can't end up on the wrong side."""
+        def unit(px, py):
+            d = math.hypot(px - x, py - y)
+            return (px - x) / d, (py - y) / d
+        (ux, uy), (vx, vy) = unit(*p1), unit(*p2)
         s = size
         pts = [(x + ux * s, y + uy * s), (x + ux * s + vx * s, y + uy * s + vy * s), (x + vx * s, y + vy * s)]
         return self.poly(pts, close=False, width=1.5)
+
+    def ellipse(self, cx, cy, rx, ry, t0=0.0, t1=2 * math.pi, dash=False):
+        return self.param(lambda t: cx + rx * math.cos(t), lambda t: cy + ry * math.sin(t), t0, t1, dash=dash)
+
+    def dim_v(self, x, y0, y1, text, tick=0.25):
+        """Vertical dimension line at x from y0 to y1 with end ticks and a label to its right."""
+        return (self.line(x, y0, x, y1, width=1.5) + self.line(x - tick, y0, x + tick, y0, width=1.5)
+                + self.line(x - tick, y1, x + tick, y1, width=1.5) + self.label(x, (y0 + y1) / 2, text, dx=8, dy=5, anchor='start'))
 
     def axes(self, x0=None, x1=None, y0=None, y1=None):
         x0 = self.xmin if x0 is None else x0

@@ -1,5 +1,6 @@
 """Hard bank, part A: Calculus 1."""
 from .common import *  # noqa: F401,F403
+from .plot import Plot
 
 import sympy as sp
 from sympy import idiff
@@ -15,6 +16,37 @@ def H(*args, **kw):
 def deriv_at(expr, x0, order=1):
     return sp.simplify(diff(expr, x, order).subs(x, x0))
 
+
+
+import math as _m
+
+
+def _h025_diagram():
+    p = Plot(-5, 7.5, -1, 11.5, width=230)
+    return p.svg(
+        p.poly([(-4, 10), (4, 10), (0, 0)]),
+        p.shade([(-2.4, 6), (2.4, 6), (0, 0)]), p.line(-2.4, 6, 2.4, 6),
+        p.line(0, 0, 0, 10, dash=True), p.line(0, 10, 4, 10, width=3), p.label(2, 10, '4', dy=-7),
+        p.label(1.2, 6, 'r', dy=-6, italic=True), p.label(0, 3, 'h', dx=-8, anchor='end', italic=True),
+        p.line(4, 10, 6, 10, width=1), p.line(0, 0, 6, 0, width=1), p.dim_v(6, 0, 10, '10'),
+    )
+
+
+def _h038_diagram():
+    # A ladder (not the optimal one) resting on the fence top and reaching the wall.
+    p = Plot(-4.5, 2.5, -1.5, 11.5, width=200)
+    foot = -3
+    top = 8 + 8 / 3
+    return p.svg(
+        p.line(-4.5, 0, 2.5, 0, width=1.2), p.line(1, 0, 1, 11.2, width=3), p.line(0, 0, 0, 8, width=3),
+        p.line(foot, 0, 1, top, width=2.5),
+        p.angle_mark(foot, 0, 0, _m.atan2(8, 3), 0.9), p.label(foot + 1.25, 0.35, 'θ', size=12, anchor='start'),
+        p.label(0, 4, '8', dx=-7, anchor='end'), p.label(0.5, 0, '1', dy=16),
+        p.label(1, 11.2, 'building', dx=6, dy=10, anchor='start', size=11), p.label(0, 8, 'fence', dx=-6, dy=-6, anchor='end', size=11),
+    )
+
+
+H025_DIAGRAM, H038_DIAGRAM = _h025_diagram(), _h038_diagram()
 
 PROBLEMS = [
     # ---------------------------------------------------------------- limits
@@ -227,10 +259,8 @@ PROBLEMS = [
       [r'$r = \tfrac25h \Rightarrow V = \tfrac{4\pi}{75}h^3$.',
        r'$\dfrac{dV}{dt} = \tfrac{4\pi}{25}h^2\dfrac{dh}{dt}$.',
        r'$5 = \tfrac{4\pi}{25}\cdot36\cdot\dfrac{dh}{dt} \Rightarrow \dfrac{dh}{dt} = \dfrac{125}{144\pi} \approx 0.276$ ft/min.'],
-      diagram=svg(220, 190, poly([(30, 20), (190, 20), (110, 180)]) + line(54, 68, 166, 68)
-                  + shade('M 54 68 L 166 68 L 110 180 Z') + line(110, 20, 110, 180, dash=True)
-                  + label(70, 14, '4') + label(200, 104, '10') + label(124, 128, 'h', italic=True) + label(140, 62, 'r', italic=True)),
-      alt='An inverted cone with top radius 4 and height 10, partly filled with water to depth h. The water surface has radius r.'),
+      diagram=H025_DIAGRAM,
+      alt='An inverted cone, vertex down, with top radius 4 and height 10 marked by a dimension line. It is partly filled with water to depth h, where the water surface has radius r.'),
     H('h026', 'Related rates',
       r'A $13$ ft ladder slides down a wall. Its foot moves away from the wall at $2$ ft/s. How fast, in rad/s, is the angle between the ladder and the ground changing when the foot is $5$ ft from the wall?',
       '-1/6', lambda: (lambda th: solve1(Eq(2, -13 * sin(th) * x)))(acos(R(5, 13))),
@@ -346,9 +376,8 @@ PROBLEMS = [
       [r'$L\' = -\dfrac{8\cos\theta}{\sin^2\theta} + \dfrac{\sin\theta}{\cos^2\theta} = 0 \Rightarrow \tan^3\theta = 8 \Rightarrow \tan\theta = 2$.',
        r'$\sin\theta = \tfrac{2}{\sqrt5}$ and $\cos\theta = \tfrac{1}{\sqrt5}$.',
        r'$L = 8\cdot\tfrac{\sqrt5}{2} + \sqrt5 = 5\sqrt5 \approx 11.18$ ft.'],
-      diagram=svg(220, 180, line(10, 165, 210, 165) + line(190, 165, 190, 10) + line(170, 165, 170, 85)
-                  + line(130, 165, 190, 45) + label(158, 128, '8') + label(180, 178, '1') + label(150, 158, 'θ')),
-      alt='A ladder resting on the ground, touching the top of an 8 ft fence and leaning on a building 1 ft behind the fence. Theta is the angle with the ground.'),
+      diagram=H038_DIAGRAM,
+      alt='An 8 ft fence stands 1 ft in front of a tall building. A ladder rests on the ground, touches the top of the fence and leans on the building. Theta is the angle between the ladder and the ground.'),
     H('h039', 'Optimization',
       r'A company sells $q = 1200 - 30p$ units when the price is $p$ dollars. Each unit costs \$4 to make, plus a fixed cost of \$2000. What is the maximum possible profit, in dollars?',
       '7720', lambda: sp.maximum((x - 4) * (1200 - 30 * x) - 2000, x, sp.Interval(4, 40)),

@@ -20,7 +20,7 @@ p = Plot(-6, 6, -6, 6, width=240)
 add('m001', p, [
     p.circle(0, 0, 5), p.poly([(-3, -4), (3, -4), (3, 4), (-3, 4)]),
     p.shade([(0, 0), (3, 0), (3, 4)]), p.poly([(0, 0), (3, 0), (3, 4)], width=2.5),
-    p.right_angle(3, 0, -1, 0), p.dot(0, 0),
+    p.right_angle(3, 0, (0, 0), (3, 4)), p.dot(0, 0),
     p.label(1.5, 0, '3', dy=15), p.label(3, 2, '4', dx=10, anchor='start'), p.label(1.3, 2.4, '5', dx=-6, dy=-4),
 ], 'Cross-section: the right triangle from the center of the sphere, across 3 to the cylinder wall and up 4 to the rim, has hypotenuse 5, the sphere radius.')
 
@@ -49,8 +49,8 @@ add('m007', p, [
 p = Plot(-1, 9, -1, 7, width=240)
 Dx, Dy = 0.8 * 3.6, 6 - 0.6 * 3.6
 add('m011', p, [
-    p.poly([(0, 0), (8, 0), (0, 6)]), p.line(0, 0, Dx, Dy, dash=True), p.right_angle(0, 0, 1, 0),
-    p.right_angle(Dx, Dy, -0.8, 0.6, 0.3),
+    p.poly([(0, 0), (8, 0), (0, 6)]), p.line(0, 0, Dx, Dy, dash=True), p.right_angle(0, 0, (8, 0), (0, 6)),
+    p.right_angle(Dx, Dy, (0, 6), (0, 0), 0.3),
     p.label(0, 3, '6', dx=-10), p.label(4, 0, '8', dy=15),
     p.label(Dx / 2, (6 + Dy) / 2, '3.6', dx=10, dy=-6, anchor='start'), p.label((Dx + 8) / 2, Dy / 2, '6.4', dx=8, dy=-4, anchor='start'),
 ], 'The altitude from the right angle splits the hypotenuse 10 into pieces 3.6 and 6.4, which are 6 squared over 10 and 8 squared over 10.')
@@ -107,7 +107,7 @@ add('m025', p, [
     p.shade([(8 * math.cos(t), 8 * math.sin(t)) for t in [(-a + 2 * a * i / 40) for i in range(41)]]),
     p.line(8 * math.cos(-a), 8 * math.sin(-a), 8 * math.cos(a), 8 * math.sin(a), width=2.5),
     p.line(0, 0, 8 * math.cos(a), 8 * math.sin(a), dash=True), p.line(0, 0, 8 * math.cos(-a), 8 * math.sin(-a), dash=True),
-    p.angle_mark(0, 0, -a, a, 1.4), p.label(2, 0, '135°', anchor='start', size=11), p.label(-1.5, 3.4, '8', size=12),
+    p.angle_mark(0, 0, -a, a, 1.4), p.label(2, 0, '135°', anchor='start', size=11), p.label(8 * math.cos(a) / 2, 8 * math.sin(a) / 2, '8', dx=-10, size=12),
 ], 'The shaded segment is the 135-degree sector minus the triangle formed by the two radii and the chord.')
 
 C2 = (13, 0)
@@ -169,7 +169,7 @@ add('m071', p, [
 p = Plot(-0.6, 3.6, -0.6, 3.6, width=220)
 add('m074', p, [
     p.axes(), p.line(-0.4, 3.4, 3.4, -0.4, width=2.5), p.line(0, 0, 1.5, 1.5, dash=True),
-    p.right_angle(1.5, 1.5, S2 / 2, -S2 / 2, 0.22), p.dot(1.5, 1.5),
+    p.right_angle(1.5, 1.5, (3, 0), (0, 0), 0.22), p.dot(1.5, 1.5),
     p.label(2.6, 0.4, 'x + y = 3', dx=6, anchor='start', size=12), p.label(0.75, 0.75, '3√2/2', dx=-8, dy=-4, anchor='end', size=12),
 ], 'The line x + y = 3 is closest to the origin at (1.5, 1.5), where the perpendicular from the origin meets it.')
 
@@ -241,7 +241,7 @@ add('h038', p, [
     p.line(-4, 0, 0, 8, width=2.5), p.line(0, 8, 1, 10, width=2.5), p.line(0, 8, 1, 8, dash=True),
     p.angle_mark(-4, 0, 0, math.atan(2), 0.9), p.label(-2.8, 0.4, 'θ', size=12),
     p.label(-2.3, 4, '4√5', dx=-6, anchor='end', size=12), p.label(0.5, 9, '√5', dx=-6, anchor='end', size=12),
-    p.label(0, 4, '8', dx=6, anchor='start'), p.label(0.5, 8, '1', dy=-4, size=11),
+    p.label(0, 4, '8', dx=-7, anchor='end'), p.label(0.5, 8, '1', dy=-4, size=11),
 ], 'At the optimum tan θ = 2. The ladder splits at the fence top into 8/sin θ = 4√5 and 1/cos θ = √5, for a total of 5√5.')
 
 p = Plot(-0.5, 8.5, -1, 3.5, width=260)
